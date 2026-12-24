@@ -1,0 +1,6 @@
+{
+  "gwen": {"name": "Gwen", "model": "gwen:latest", "requested_by": "gwen", "reported_by": "gwen"},
+  "dee": {"name": "Dee", "model": "deepseek-r1:1.5b", "requested_by": "dee", "reported_by": "dee"},
+  "quinn": {"name": "Quinn", "model": "qwen3:0.6b", "requested_by": "quinn", "reported_by": "quinn", "enrolled": "2026-12-24"},
+  "dex": {"name": "Dex", "model": "dex:latest", "requested_by": "dex", "reported_by": "dex", "enrolled": "2026-12-24"}
+}
