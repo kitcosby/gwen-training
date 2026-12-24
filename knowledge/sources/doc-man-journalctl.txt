@@ -1,0 +1,358 @@
+Source: Linux man page (local system, /usr/share/man/man1/journalctl.1.gz) — journalctl — query the systemd journal
+Reference: local man page journalctl.1.gz
+License: Linux man-pages / package documentation (local system copy)
+Excerpt extracted 2026-12-23 for the Gwen/Dee Lampy training dataset.
+
+' t
+
+NAME
+journalctl - Print log entries from the systemd journal
+
+SYNOPSIS
+journalctl [OPTIONS...] [MATCHES...]
+
+DESCRIPTION
+journalctl
+is used to print the log entries stored in the journal by
+systemd-journald.service(8)
+and
+systemd-journal-remote.service(8).
+If called without parameters, it will show the contents of the journal accessible to the calling user, starting with the oldest entry collected.
+If one or more match arguments are passed, the output is filtered accordingly. A match is in the format
+"FIELD=VALUE", e.g.
+"_SYSTEMD_UNIT=httpd.service", referring to the components of a structured journal entry. See
+systemd.journal-fields(7)
+for a list of well-known fields. If multiple matches are specified matching different fields, the log entries are filtered by both, i.e. the resulting output will show only entries matching all the specified matches of this kind. If two matches apply to the same field, then they are automatically matched as alternatives, i.e. the resulting output will show entries matching any of the specified matches for the same field. Finally, the character
+"+"
+may appear as a separate word between other terms on the command line. This causes all matches before and after to be combined in a disjunction (i.e. logical OR).
+It is also possible to filter the entries by specifying an absolute file path as an argument. The file path may be a file or a symbolic link and the file must exist at the time of the query. If a file path refers to an executable binary, an
+"_EXE="
+match for the canonicalized binary path is added to the query. If a file path refers to an executable script, a
+"_COMM="
+match for the script name is added to the query. If a file path refers to a device node,
+"_KERNEL_DEVICE="
+matches for the kernel name of the device and for each of its ancestor devices is added to the query. Symbolic links are dereferenced, kernel names are synthesized, and parent devices are identified from the environment at the time of the query. In general, a device node is the best proxy for an actual device, as log entries do not usually contain fields that identify an actual device. For the resulting log entries to be correct for the actual device, the relevant parts of the environment at the time the entry was logged, in particular the actual device corresponding to the device node, must have been the same as those at the time of the query. Because device nodes generally change their corresponding devices across reboots, specifying a device node path causes the resulting entries to be restricted to those from the current boot.
+Additional constraints may be added using options
+--boot,
+--unit=, etc., to further limit what entries will be shown (logical AND).
+Output is interleaved from all accessible journal files, whether they are rotated or currently being written, and regardless of whether they belong to the system itself or are accessible user journals. The
+--header
+option can be used to identify which files
+are
+being shown.
+The set of journal files which will be used can be modified using the
+--user,
+--system,
+--directory, and
+--file
+options, see below.
+All users are granted access to their private per-user journals. However, by default, only root and users who are members of a few special groups are granted access to the system journal and the journals of other users. Members of the groups
+"systemd-journal",
+"adm", and
+"wheel"
+can read all journal files. Note that the two latter groups traditionally have additional privileges specified by the distribution. Members of the
+"wheel"
+group can often perform administrative tasks.
+The output is paged through
+less
+by default, and long lines are "truncated" to screen width. The hidden part can be viewed by using the left-arrow and right-arrow keys. Paging can be disabled; see the
+--no-pager
+option and the "Environment" section below.
+When outputting to a tty, lines are colored according to priority: lines of level ERROR and higher are colored red; lines of level WARNING are colored yellow; lines of level NOTICE are highlighted; lines of level INFO are displayed normally; lines of level DEBUG are colored grey.
+To write entries
+to
+the journal, a few methods may be used. In general, output from systemd units is automatically connected to the journal, see
+systemd-journald.service(8). In addition,
+systemd-cat(1)
+may be used to send messages to the journal directly.
+
+SOURCE OPTIONS
+The following options control where to read journal records from:
+--system, --user
+Show messages from system services and the kernel (with
+--system). Show messages from service of current user (with
+--user). If neither is specified, show all messages that the user can see.
+The
+--user
+option affects how
+--unit=
+arguments are treated. See
+--unit=.
+Note that
+--user
+only works if persistent logging is enabled, via the
+Storage=
+setting in
+journald.conf(5).
+Added in version 205.
+-M, --machine=
+Show messages from a running, local container. Specify a container name to connect to.
+Added in version 209.
+-m, --merge
+Show entries interleaved from all available journals, including remote ones.
+Added in version 190.
+-D DIR, --directory=DIR
+Takes a directory path as argument. If specified, journalctl will operate on the specified journal directory
+DIR
+instead of the default runtime and system journal paths.
+Added in version 187.
+--file=GLOB
+Takes a file glob as an argument. If specified, journalctl will operate on the specified journal files matching
+GLOB
+instead of the default runtime and system journal paths. May be specified multiple times, in which case files will be suitably interleaved.
+Added in version 205.
+--root=ROOT
+Takes a directory path as an argument. If specified,
+journalctl
+will operate on journal directories and catalog file hierarchy underneath the specified directory instead of the root directory (e.g.
+--update-catalog
+will create
+ROOT/var/lib/systemd/catalog/database, and journal files under
+ROOT/run/journal/
+or
+ROOT/var/log/journal/
+will be displayed).
+Added in version 201.
+--image=IMAGE
+Takes a path to a disk image file or block device node. If specified,
+journalctl
+will operate on the file system in the indicated disk image. This option is similar to
+--root=, but operates on file systems stored in disk images or block devices, thus providing an easy way to extract log data from disk images. The disk image should either contain just a file system or a set of file systems within a GPT partition table, following the
+[blue]Discoverable Partitions Specification[]-2[1]+2. For further information on supported disk images, see
+systemd-nspawn(1)'s switch of the same name.
+Added in version 247.
+--image-policy=policy
+Takes an image policy string as argument, as per
+systemd.image-policy(7). The policy is enforced when operating on the disk image specified via
+--image=, see above. If not specified defaults to the
+"*"
+policy, i.e. all recognized file systems in the image are used.
+--namespace=NAMESPACE
+Takes a journal namespace identifier string as argument. If not specified the data collected by the default namespace is shown. If specified shows the log data of the specified namespace instead. If the namespace is specified as
+"*"
+data from all namespaces is shown, interleaved. If the namespace identifier is prefixed with
+"+"
+data from the specified namespace and the default namespace is shown, interleaved, but no other. For details about journal namespaces see
+systemd-journald.service(8).
+Added in version 245.
+
+FILTERING OPTIONS
+The following options control how to filter journal records:
+-S, --since=, -U, --until=
+Start showing entries on or newer than the specified date, or on or older than the specified date, respectively. Date specifications should be of the format
+"2012-10-30 18:17:16". If the time part is omitted,
+"00:00:00"
+is assumed. If only the seconds component is omitted,
+":00"
+is assumed. If the date component is omitted, the current day is assumed. Alternatively the strings
+"yesterday",
+"today",
+"tomorrow"
+are understood, which refer to 00:00:00 of the day before the current day, the current day, or the day after the current day, respectively.
+"now"
+refers to the current time. Finally, relative times may be specified, prefixed with
+"-"
+or
+"+", referring to times before or after the current time, respectively. For complete time and date specification, see
+systemd.time(7). Note that
+--output=short-full
+prints timestamps that follow precisely this format.
+Added in version 195.
+-c, --cursor=
+Start showing entries from the location in the journal specified by the passed cursor.
+Added in version 193.
+--after-cursor=
+Start showing entries from the location in the journal
+after
+the location specified by the passed cursor. The cursor is shown when the
+--show-cursor
+option is used.
+Added in version 206.
+--cursor-file=FILE
+If
+FILE
+exists and contains a cursor, start showing entries
+after
+this location. Otherwise show entries according to the other given options. At the end, write the cursor of the last entry to
+FILE. Use this option to continually read the journal by sequentially calling
+journalctl.
+Added in version 242.
+-b [[ID][+-offset]|all], --boot[=[ID][+-offset]|all]
+Show messages from a specific boot. This will add a match for
+"_BOOT_ID=".
+The argument may be empty, in which case logs for the current boot will be shown.
+If the boot ID is omitted, a positive
+offset
+will look up the boots starting from the beginning of the journal, and an equal-or-less-than zero
+offset
+will look up boots starting from the end of the journal. Thus,
+1
+means the first boot found in the journal in chronological order,
+2
+the second and so on; while
+-0
+is the last boot,
+-1
+the boot before last, and so on. An empty
+offset
+is equivalent to specifying
+-0, except when the current boot is not the last boot (e.g. because
+--directory
+was specified to look at logs from a different machine).
+If the 32-character
+ID
+is specified, it may optionally be followed by
+offset
+which identifies the boot relative to the one given by boot
+ID. Negative values mean earlier boots and positive values mean later boots. If
+offset
+is not specified, a value of zero is assumed, and the logs for the boot given by
+ID
+are shown.
+The special argument
+all
+can be used to negate the effect of an earlier use of
+-b.
+Added in version 186.
+-u, --unit=UNIT|PATTERN
+Show messages for the specified systemd unit
+UNIT
+(such as a service unit), or for any of the units matched by
+PATTERN. If a pattern is specified, a list of unit names found in the journal is compared with the specified pattern and all that match are used. For each unit name, a match is added for messages from the unit ("_SYSTEMD_UNIT=UNIT"), along with additional matches for messages from systemd and messages about coredumps for the specified unit. A match is also added for
+"_SYSTEMD_SLICE=UNIT", such that if the provided
+UNIT
+is a
+systemd.slice(5)
+unit, all logs of children of the slice will be shown.
+With
+--user, all
+--unit=
+arguments will be converted to match user messages as if specified with
+--user-unit=.
+This parameter can be specified multiple times.
+Added in version 195.
+--user-unit=
+Show messages for the specified user session unit. This will add a match for messages from the unit ("_SYSTEMD_USER_UNIT="
+and
+"_UID=") and additional matches for messages from session systemd and messages about coredumps for the specified unit. A match is also added for
+"_SYSTEMD_USER_SLICE=UNIT", such that if the provided
+UNIT
+is a
+systemd.slice(5)
+unit, all logs of children of the unit will be shown.
+This parameter can be specified multiple times.
+Added in version 198.
+-t, --identifier=SYSLOG_IDENTIFIER
+Show messages for the specified syslog identifier
+SYSLOG_IDENTIFIER.
+This parameter can be specified multiple times.
+Added in version 217.
+-p, --priority=
+Filter output by message priorities or priority ranges. Takes either a single numeric or textual log level (i.e. between 0/"emerg"
+and 7/"debug"), or a range of numeric/text log levels in the form FROM..TO. The log levels are the usual syslog log levels as documented in
+syslog(3), i.e.
+"emerg"(0),
+"alert"(1),
+"crit"(2),
+"err"(3),
+"warning"(4),
+"notice"(5),
+"info"(6),
+"debug"(7). If a single log level is specified, all messages with this log level or a lower (hence more important) log level are shown. If a range is specified, all messages within the range are shown, including both the start and the end value of the range. This will add
+"PRIORITY="
+matches for the specified priorities.
+Added in version 188.
+--facility=
+Filter output by syslog facility. Takes a comma-separated list of numbers or facility names. The names are the usual syslog facilities as documented in
+syslog(3).
+--facility=help
+may be used to display a list of known facility names and exit.
+Added in version 245.
+-g, --grep=
+Filter output to entries where the
+MESSAGE=
+field matches the specified regular expression. PERL-compatible regular expressions are used, see
+pcre2pattern(3)
+for a detailed description of the syntax.
+If the pattern is all lowercase, matching is case insensitive. Otherwise, matching is case sensitive. This can be overridden with the
+--case-sensitive
+option, see below.
+When used with
+--lines=
+(not prefixed with
+"+"),
+--reverse
+is implied.
+Added in version 237.
+--case-sensitive[=BOOLEAN]
+Make pattern matching case sensitive or case insensitive.
+Added in version 237.
+-k, --dmesg
+Show only kernel messages. This implies
+-b
+and adds the match
+"_TRANSPORT=kernel".
+Added in version 205.
+
+OUTPUT OPTIONS
+The following options control how journal records are printed:
+-o, --output=
+Controls the formatting of the journal entries that are shown. Takes one of the following options:
+short
+is the default and generates an output that is mostly identical to the formatting of classic syslog files, showing one line per journal entry.
+Added in version 206.
+short-full
+is very similar, but shows timestamps in the format the
+--since=
+and
+--until=
+options accept. Unlike the timestamp information shown in
+short
+output mode this mode includes weekday, year and timezone information in the output, and is locale-independent.
+Added in version 232.
+short-iso
+is very similar, but shows timestamps in the
+[blue]RFC 3339[]-2[2]+2
+profile of ISO 8601.
+Added in version 206.
+short-iso-precise
+as for
+short-iso
+but includes full microsecond precision.
+Added in version 234.
+short-precise
+is very similar, but shows classic syslog timestamps with full microsecond precision.
+Added in version 207.
+short-monotonic
+is very similar, but shows monotonic timestamps instead of wallclock timestamps.
+Added in version 206.
+short-delta
+as for
+short-monotonic
+but includes the time difference to the previous entry. Maybe unreliable time differences are marked by a
+"*".
+Added in version 252.
+short-unix
+is very similar, but shows seconds passed since January 1st 1970 UTC instead of wallclock timestamps ("UNIX time"). The time is shown with microsecond accuracy.
+Added in version 230.
+verbose
+shows the full-structured entry items with all fields.
+Added in version 206.
+export
+serializes the journal into a binary (but mostly text-based) stream suitable for backups and network transfer (see
+[blue]Journal Export Format[]-2[3]+2
+for more information). To import the binary stream back into native journald format use
+systemd-journal-remote(8).
+Added in version 206.
+json
+formats entries as JSON objects, separated by newline characters (see
+[blue]Journal JSON Format[]-2[4]+2
+for more information). Field values are generally encoded as JSON strings, with three exceptions:
+'-04' 1.'+01'
+Fields larger than 4096 bytes are encoded as
+null
+values. (This may be turned off by passing
+--all, but be aware that this may allocate overly long JSON objects.)
+'-04' 2.'+01'
+Journal entries permit non-unique fields within the same log entry. JSON does not allow non-unique fields within objects. Due to this, if a non-unique field is encountered a JSON array is used as field value, listing all field values as elements.
+'-04' 3.

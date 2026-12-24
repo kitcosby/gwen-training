@@ -1,0 +1,26 @@
+{
+ "dataset": "gwen-knowledge-v2",
+ "built": "2026-12-24",
+ "facts": 220,
+ "facts_by_domain": {
+  "networking": 94,
+  "sysadmin": 78,
+  "sql": 48
+ },
+ "splits": {
+  "train": 589,
+  "eval": 71
+ },
+ "examples_total": 660,
+ "by_format": {
+  "direct_qa": 220,
+  "scenario_qa": 220,
+  "define_term": 220
+ },
+ "by_domain_examples": {
+  "networking": 282,
+  "sysadmin": 234,
+  "sql": 144
+ },
+ "note": "Knowledge Q&A examples generated from manual.knowledge_facts (v1 networking/sysadmin + v2 SQL domain); NOT loaded into the examples DB (pending review)."
+}

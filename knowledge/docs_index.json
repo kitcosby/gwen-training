@@ -1,0 +1,434 @@
+[
+ {
+  "doc_id": "rfc1918",
+  "domain": "networking",
+  "title": "Address Allocation for Private Internets",
+  "source_name": "IETF RFC 1918",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc1918.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc1918.txt"
+ },
+ {
+  "doc_id": "rfc791-hdr",
+  "domain": "networking",
+  "title": "IP header format, TTL and fragmentation",
+  "source_name": "IETF RFC 791",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc791.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc791.txt"
+ },
+ {
+  "doc_id": "rfc793-conn",
+  "domain": "networking",
+  "title": "TCP connection establishment, states and closing",
+  "source_name": "IETF RFC 793",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc793.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc793.txt"
+ },
+ {
+  "doc_id": "rfc1034",
+  "domain": "networking",
+  "title": "DNS concepts: domains, resource records, resolvers",
+  "source_name": "IETF RFC 1034",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc1034.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc1034.txt"
+ },
+ {
+  "doc_id": "rfc2131",
+  "domain": "networking",
+  "title": "DHCP protocol operation and lease lifecycle",
+  "source_name": "IETF RFC 2131",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc2131.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc2131.txt"
+ },
+ {
+  "doc_id": "rfc8200",
+  "domain": "networking",
+  "title": "IPv6 header format and extension headers",
+  "source_name": "IETF RFC 8200",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc8200.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc8200.txt"
+ },
+ {
+  "doc_id": "rfc9110",
+  "domain": "networking",
+  "title": "HTTP methods and status codes",
+  "source_name": "IETF RFC 9110",
+  "source_ref": "https://www.rfc-editor.org/rfc/rfc9110.txt",
+  "license": "IETF RFC (reproduced with attribution)",
+  "file": "doc-rfc9110.txt"
+ },
+ {
+  "doc_id": "hb-dhcp",
+  "domain": "networking",
+  "title": "DHCP server administration (Debian)",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.dhcp.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-dhcp.txt"
+ },
+ {
+  "doc_id": "hb-dns",
+  "domain": "networking",
+  "title": "DNS server administration (Debian)",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.domain-name-servers.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-dns.txt"
+ },
+ {
+  "doc_id": "hb-ipv6",
+  "domain": "networking",
+  "title": "IPv6 on Debian systems",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.ipv6.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-ipv6.txt"
+ },
+ {
+  "doc_id": "hb-netdiag",
+  "domain": "networking",
+  "title": "Network diagnosis tools",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.network-diagnosis-tools.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-netdiag.txt"
+ },
+ {
+  "doc_id": "hb-routing",
+  "domain": "networking",
+  "title": "Dynamic routing with Quagga",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.dynamic-routing.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-routing.txt"
+ },
+ {
+  "doc_id": "hb-remote-login",
+  "domain": "networking",
+  "title": "Remote login with SSH",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.remote-login.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-remote-login.txt"
+ },
+ {
+  "doc_id": "hb-unix-services",
+  "domain": "sysadmin",
+  "title": "Unix services, init and systemd",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/unix-services.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-unix-services.txt"
+ },
+ {
+  "doc_id": "hb-network-services",
+  "domain": "sysadmin",
+  "title": "Network services: mail, web, file sharing",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/network-services.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-network-services.txt"
+ },
+ {
+  "doc_id": "hb-cron",
+  "domain": "sysadmin",
+  "title": "Task scheduling with cron and atd",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.task-scheduling-cron-atd.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-cron.txt"
+ },
+ {
+  "doc_id": "hb-syslog",
+  "domain": "sysadmin",
+  "title": "Syslog and log administration",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.syslog.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-syslog.txt"
+ },
+ {
+  "doc_id": "hb-monitoring",
+  "domain": "sysadmin",
+  "title": "Monitoring a Debian system",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.monitoring.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-monitoring.txt"
+ },
+ {
+  "doc_id": "hb-userdb",
+  "domain": "sysadmin",
+  "title": "User and group databases",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.user-group-databases.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-userdb.txt"
+ },
+ {
+  "doc_id": "hb-accounts",
+  "domain": "sysadmin",
+  "title": "Creating user accounts",
+  "source_name": "Debian Administrator's Handbook",
+  "source_ref": "https://www.debian.org/doc/manuals/debian-handbook/sect.creating-accounts.en.html",
+  "license": "CC BY-SA 3.0 / GPL (dual license)",
+  "file": "doc-hb-accounts.txt"
+ },
+ {
+  "doc_id": "pg-backup",
+  "domain": "sysadmin",
+  "title": "PostgreSQL backup with pg_dump and restore",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/backup-dump.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pg-backup.txt"
+ },
+ {
+  "doc_id": "pg-config",
+  "domain": "sysadmin",
+  "title": "PostgreSQL server configuration settings",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/config-setting.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pg-config.txt"
+ },
+ {
+  "doc_id": "apache-vhosts",
+  "domain": "sysadmin",
+  "title": "Apache name-based virtual hosts",
+  "source_name": "Apache HTTP Server Documentation",
+  "source_ref": "https://httpd.apache.org/docs/2.4/vhosts/name-based.html",
+  "license": "Apache License 2.0",
+  "file": "doc-apache-vhosts.txt"
+ },
+ {
+  "doc_id": "apache-sections",
+  "domain": "sysadmin",
+  "title": "Apache configuration sections",
+  "source_name": "Apache HTTP Server Documentation",
+  "source_ref": "https://httpd.apache.org/docs/2.4/sections.html",
+  "license": "Apache License 2.0",
+  "file": "doc-apache-sections.txt"
+ },
+ {
+  "doc_id": "man-ss",
+  "domain": "networking",
+  "title": "ss \u2014 socket statistics",
+  "source_name": "Linux man page (local system, /usr/share/man/man8/ss.8.gz)",
+  "source_ref": "local man page ss.8.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-ss.txt"
+ },
+ {
+  "doc_id": "man-ip",
+  "domain": "networking",
+  "title": "ip \u2014 network device and address administration",
+  "source_name": "Linux man page (local system, /usr/share/man/man8/ip.8.gz)",
+  "source_ref": "local man page ip.8.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-ip.txt"
+ },
+ {
+  "doc_id": "man-ssh",
+  "domain": "networking",
+  "title": "ssh \u2014 OpenSSH remote login client",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/ssh.1.gz)",
+  "source_ref": "local man page ssh.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-ssh.txt"
+ },
+ {
+  "doc_id": "man-systemctl",
+  "domain": "sysadmin",
+  "title": "systemctl \u2014 control systemd services",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/systemctl.1.gz)",
+  "source_ref": "local man page systemctl.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-systemctl.txt"
+ },
+ {
+  "doc_id": "man-journalctl",
+  "domain": "sysadmin",
+  "title": "journalctl \u2014 query the systemd journal",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/journalctl.1.gz)",
+  "source_ref": "local man page journalctl.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-journalctl.txt"
+ },
+ {
+  "doc_id": "man-chmod",
+  "domain": "sysadmin",
+  "title": "chmod \u2014 change file mode bits",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/chmod.1.gz)",
+  "source_ref": "local man page chmod.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-chmod.txt"
+ },
+ {
+  "doc_id": "man-df",
+  "domain": "sysadmin",
+  "title": "df \u2014 report file system space usage",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/df.1.gz)",
+  "source_ref": "local man page df.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-df.txt"
+ },
+ {
+  "doc_id": "man-du",
+  "domain": "sysadmin",
+  "title": "du \u2014 estimate file space usage",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/du.1.gz)",
+  "source_ref": "local man page du.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-du.txt"
+ },
+ {
+  "doc_id": "man-ps",
+  "domain": "sysadmin",
+  "title": "ps \u2014 report process status",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/ps.1.gz)",
+  "source_ref": "local man page ps.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-ps.txt"
+ },
+ {
+  "doc_id": "man-top",
+  "domain": "sysadmin",
+  "title": "top \u2014 display Linux processes",
+  "source_name": "Linux man page (local system, /usr/share/man/man1/top.1.gz)",
+  "source_ref": "local man page top.1.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-top.txt"
+ },
+ {
+  "doc_id": "man-mount",
+  "domain": "sysadmin",
+  "title": "mount \u2014 mount a filesystem",
+  "source_name": "Linux man page (local system, /usr/share/man/man8/mount.8.gz)",
+  "source_ref": "local man page mount.8.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-mount.txt"
+ },
+ {
+  "doc_id": "man-useradd",
+  "domain": "sysadmin",
+  "title": "useradd \u2014 create a new user",
+  "source_name": "Linux man page (local system, /usr/share/man/man8/useradd.8.gz)",
+  "source_ref": "local man page useradd.8.gz",
+  "license": "Linux man-pages / package documentation (local system copy)",
+  "file": "doc-man-useradd.txt"
+ },
+ {
+  "doc_id": "pgsql-select-basics",
+  "domain": "sql",
+  "title": "SQL tutorial: querying a table (SELECT, WHERE, ORDER BY, DISTINCT)",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/tutorial-select.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-select-basics.txt"
+ },
+ {
+  "doc_id": "pgsql-joins",
+  "domain": "sql",
+  "title": "SQL tutorial: joins between tables",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/tutorial-join.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-joins.txt"
+ },
+ {
+  "doc_id": "pgsql-aggregates",
+  "domain": "sql",
+  "title": "SQL tutorial: aggregate functions and GROUP BY",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/tutorial-agg.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-aggregates.txt"
+ },
+ {
+  "doc_id": "pgsql-table-expressions",
+  "domain": "sql",
+  "title": "Queries: table expressions (FROM, WHERE, GROUP BY, join conditions)",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/queries-table-expressions.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-table-expressions.txt"
+ },
+ {
+  "doc_id": "pgsql-order-limit",
+  "domain": "sql",
+  "title": "Queries: sorting rows (ORDER BY) and LIMIT/OFFSET",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/queries-order.html and https://www.postgresql.org/docs/current/queries-limit.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-order-limit.txt"
+ },
+ {
+  "doc_id": "pgsql-operators",
+  "domain": "sql",
+  "title": "Functions and operators: logical operators and comparison operators",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/functions-logical.html and https://www.postgresql.org/docs/current/functions-comparison.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-operators.txt"
+ },
+ {
+  "doc_id": "pgsql-matching",
+  "domain": "sql",
+  "title": "Functions and operators: pattern matching with LIKE and ILIKE",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/functions-matching.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-matching.txt"
+ },
+ {
+  "doc_id": "pgsql-literals",
+  "domain": "sql",
+  "title": "SQL syntax: identifiers, string constants, and operator precedence",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/sql-syntax-lexical.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-literals.txt"
+ },
+ {
+  "doc_id": "pgsql-insert",
+  "domain": "sql",
+  "title": "SQL command reference: INSERT",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/sql-insert.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-insert.txt"
+ },
+ {
+  "doc_id": "pgsql-infoschema-columns",
+  "domain": "sql",
+  "title": "The information schema: the columns view",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/infoschema-columns.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-infoschema-columns.txt"
+ },
+ {
+  "doc_id": "pgsql-errcodes",
+  "domain": "sql",
+  "title": "Appendix: PostgreSQL error codes, class 42 (syntax error or access rule violation)",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/errcodes-appendix.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-errcodes.txt"
+ },
+ {
+  "doc_id": "pgsql-boolean",
+  "domain": "sql",
+  "title": "Data types: the boolean type",
+  "source_name": "PostgreSQL Documentation",
+  "source_ref": "https://www.postgresql.org/docs/current/datatype-boolean.html",
+  "license": "PostgreSQL License",
+  "file": "doc-pgsql-boolean.txt"
+ }
+]

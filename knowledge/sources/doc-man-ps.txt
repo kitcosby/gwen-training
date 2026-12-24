@@ -1,0 +1,405 @@
+Source: Linux man page (local system, /usr/share/man/man1/ps.1.gz) — ps — report process status
+Reference: local man page ps.1.gz
+License: Linux man-pages / package documentation (local system copy)
+Excerpt extracted 2026-12-23 for the Gwen/Dee Lampy training dataset.
+
+NAME
+ps - report a snapshot of the current processes.
+
+SYNOPSIS
+ps [options]
+
+DESCRIPTION
+displays information about a selection of the active processes.  If you want
+a repetitive update of the selection and the displayed information, use
+instead.
+This version of
+accepts several kinds of options:
+UNIX options, which may be grouped and must be preceded by a dash.
+BSD options, which may be grouped and must not be used with a dash.
+GNU long options, which are preceded by two dashes.
+Options of different types may be freely mixed, but conflicts can appear.
+There are some synonymous options, which are functionally identical, due to
+the many standards and
+implementations that this
+is compatible with.
+By default,
+selects all processes with the same effective user ID (euid=EUID) as the
+current user and associated with the same terminal as the invoker.  It
+displays the process ID (pid=PID), the terminal associated with the process
+(tname=TTY), the cumulated CPU time in [DD-]hh:mm:ss format (time=TIME), and
+the executable name (ucmd=CMD).  Output is unsorted by default.
+The use of BSD-style options will add process state (stat=STAT) to the
+default display and show the command args (args=COMMAND) instead of the
+executable name.  You can override this with the
+environment variable.  The use of BSD-style options will also change the
+process selection to include processes on other terminals (TTYs) that are
+owned by you; alternately, this may be described as setting the selection to
+be the set of all processes filtered to exclude processes owned by other
+users or not on a terminal.  These effects are not considered when options
+are described as being "identical" below, so
+will be considered identical to Z and so on.
+Except as described below, process selection options are additive.  The
+default selection is discarded, and then the selected processes are added to
+the set of processes to be displayed.  A process will thus be shown if it
+meets any of the given selection criteria.
+
+EXAMPLES
+To see every process on the system using standard syntax:
+To see every process on the system using BSD syntax:
+To print a process tree:
+To get info about threads:
+To get security info:
+To see every process running as root (real&effectiveID) in user format:
+To see every process with a user-defined format:
+Print only the process IDs of syslogd:
+Print only the name of PID 42:
+
+SIMPLE PROCESS SELECTION
+Lift the BSD-style "only yourself" restriction, which is imposed upon the
+set of all processes when some BSD-style (without "-") options are used or
+when the
+personality setting is BSD-like.  The set of processes selected in this
+manner is in addition to the set of processes selected by other means.  An
+alternate description is that this option causes
+to list all processes with a terminal (tty), or to list all processes when
+used together with the
+option.
+Select all processes.  Identical to
+Select all processes except both session leaders (see
+and processes not associated with a terminal.
+Select all processes except session leaders.
+Select all processes except those that fulfill the specified conditions
+(negates the selection).  Identical to
+Select all processes.  Identical to
+Really all, even session leaders.  This flag is obsolete and may be
+discontinued in a future release.  It is normally implied by the
+flag, and is only useful when operating in the sunos4 personality.
+Select all processes except those that fulfill the specified conditions
+(negates the selection).  Identical to
+Select all processes associated with this terminal.  Identical to the
+option without any argument.
+Restrict the selection to only running processes.
+Lift the BSD-style "must have a tty" restriction, which is imposed upon the
+set of all processes when some BSD-style (without "-") options are used or
+when the
+personality setting is BSD-like.  The set of processes selected in this
+manner is in addition to the set of processes selected by other means.  An
+alternate description is that this option causes
+to list all processes owned by you (same EUID as
+or to list all processes when used together with the
+option.
+
+PROCESS SELECTION BY LIST
+These options accept a single argument in the form of a blank-separated or
+comma-separated list.  They can be used multiple times.  For example:
+Identical to
+Identical to
+Select by process group ID (PGID).
+Select by command name.  This selects the processes whose executable name is
+given in
+NOTE: The command name is not the same as the command line. Previous versions
+of procps and the kernel truncated this command name to 15 characters. This
+limitation is no longer present in both. If you depended on matching only
+15 characters, you may no longer get a match.
+Select by real group ID (RGID) or name.  This selects the processes whose
+real group name or ID is in the
+list.  The real group ID identifies the group of the user who created the
+process, see
+Select by session OR by effective group name.  Selection by session is
+specified by many standards, but selection by effective group is the logical
+behavior that several other operating systems use.  This
+will select by session when the list is completely numeric (as sessions
+are).  Group ID numbers will work only when some group names are also
+specified.  See the
+and
+options.
+Select by real group ID (RGID) or name.  Identical to
+Select by effective group ID (EGID) or name.  This selects the processes
+whose effective group name or ID is in
+The effective group ID describes the group whose file access permissions are
+used by the process (see
+The
+option is often an alternative to
+Select by process ID.  Identical to
+and
+Select by PID.  This selects the processes whose process ID numbers appear in
+Identical to
+and
+Select by processID.  Identical to
+and
+Select by parent process ID.  This selects the processes with a parent
+processID in
+That is, it selects processes that are children of those listed in
+Select by process ID (quick mode).  Identical to
+and
+Select by PID (quick mode).
+This selects the processes whose process ID numbers appear in
+With this option ps reads the necessary info only
+for the pids listed in the pidlist and doesn't apply
+additional filtering rules. The order of pids is unsorted
+and preserved. No additional selection options, sorting
+and forest type listings are allowed in this mode.
+Identical to
+and
+Select by processID (quick mode).  Identical to
+and
+Select by session ID.  This selects the processes with a session ID specified
+in
+Select by sessionID.  Identical to
+Select by tty.  Nearly identical to
+and
+but can also
+be used with an empty
+to indicate the terminal associated with
+Using the
+option is considered cleaner than using
+with an empty
+Select by tty.  This selects the processes associated with the terminals
+given in
+Terminals (ttys, or screens for text output) can be specified in several
+forms: /dev/ttyS1, ttyS1, S1.  A plain "-" may be used to select processes
+not attached to any terminal.
+Select by terminal.  Identical to
+and
+Select by effective user ID (EUID) or name.  This selects the processes whose
+effective user name or ID is in
+The effective user ID describes the user whose file access permissions are
+used by the process (see
+Identical to
+and
+Select by real user ID (RUID) or name.  It selects the processes whose real
+user name or ID is in the
+list.  The real user ID identifies the user who created the process, see
+Select by effective user ID (EUID) or name.  This selects the processes whose
+effective user name or ID is in
+
+The effective user ID describes the user whose file
+access permissions are used by the process (see
+Identical to
+and
+Select by real user ID (RUID) or name.  Identical to
+Select by effective user ID (EUID) or name.  Identical to
+and
+
+OUTPUT FORMAT CONTROL
+These options are used to choose the information displayed by
+The output may differ by personality.
+Show different scheduler information for the
+option.
+Display security context format (for SELinux).
+Do full-format listing.  This option can be combined with many other
+UNIX-style options to add additional columns.  It also causes the command
+arguments to be printed.  When used with
+the NLWP (number of threads) and LWP (thread ID) columns will be added.  See
+the
+option, the format keyword
+and the format keyword
+Extra full format.  See the
+option, which
+implies.
+user-defined format.  Identical to
+and
+BSD job control format.
+Jobs format.
+Display BSD long format.
+Long format.  The
+option is often useful with this.
+Add a column of security data.  Identical to
+(for SELinux).
+is preloaded
+(overloaded).  The BSD
+option can act like
+(user-defined output format with some common fields predefined) or can be
+used to specify sort order.  Heuristics are used to determine the behavior of
+this option.  To ensure that the desired behavior is obtained (sorting or
+formatting), specify the option in some other way (e.g.  with
+or
+When used as a formatting option, it is identical to
+with the BSD personality.
+Like
+but preloaded with some default columns.  Identical to
+or
+see
+below.
+Specify user-defined format.  Identical to
+and
+User-defined format.
+is a single argument in the form of a blank-separated or comma-separated
+list, which offers a way to specify individual output columns.  The
+recognized keywords are described in the
+section below.  Headers may be renamed
+as desired.
+If all column headers are empty
+then the header line will not be output.  Column width will increase as
+needed for wide headers; this may be used to widen up columns such as WCHAN
+Explicit width
+control
+is offered too.  The behavior of
+varies with personality; output may be one column named "X,comm=Y" or two
+columns named "X" and "Y".  Use multiple
+options when in doubt.  Use the
+environment variable to specify a default as desired; DefSysV and DefBSD are
+macros that may be used to choose the default UNIX or BSD columns.
+Add a column showing psr.
+Display signal format.
+Display user-oriented format.
+Display virtual memory format.
+Register format.
+Do not show flags; show rss in place of addr.  This option can only be used
+with
+Add a column of security data.  Identical to
+(for SELinux).
+
+OUTPUT MODIFIERS
+Show the true command name.  This is derived from the name of the executable
+file, rather than from the argv value.  Command arguments and any
+modifications to them are thus not shown.  This option effectively turns the
+format keyword into the
+format keyword; it is useful with the
+format option and with the various BSD-style format options, which all
+normally display the command arguments.  See the
+option, the format
+keyword
+and the format keyword
+Set screen width.
+Set screen width.
+Include some dead child process data (as a sum with the parent).
+Set the date format of the lstart field to format. This format is parsed
+by
+and should be a maximum of 24 characters to not mis-align columns.
+Identical to -D.
+Show the environment after the command.
+ASCII art process hierarchy (forest).
+ASCII art process tree.
+No header.  (or, one header per screen in the BSD personality).  The
+option is problematic.  Standard BSD
+uses this option to print a header on each page of output, but older Linux
+uses this option to totally disable the header.  This version of
+follows the Linux usage of not printing the header unless the BSD personality
+has been selected, in which case it prints a header on each page of output.
+Regardless of the current personality, you can use the long options
+and
+to enable printing headers each page or disable headers entirely,
+respectively.
+Show process hierarchy (forest).
+Repeat header lines, one per page of output.
+Specify sorting order.  Sorting syntax is
+Choose a multi-letter key from the
+section.  The "+" is optional since default direction is increasing
+numerical or lexicographic order.  Identical to
+Examples:
+Set screen height.
+Numeric output for WCHAN and USER (including all types of UID and GID).
+Print no header line at all.
+is an alias for this option.
+Sorting order (overloaded).
+The BSD
+option can act like
+(user-defined output format with some common fields predefined) or can be
+used to specify sort order.  Heuristics are used to determine the behavior of
+this option.  To ensure that the desired behavior is obtained (sorting or
+formatting), specify the option in some other way (e.g.  with
+or
+For sorting, obsolete BSD
+option syntax is
+It orders the processes listing according to the multilevel sort specified by
+the sequence of one-letter short keys
+described in the
+section below.  The"+" is currently optional, merely re-iterating the
+default direction on a key, but may help to distinguish an
+sort from an
+format.  The "-" reverses direction only on the key it precedes.
+Set screen height.
+Sum up some information, such as CPU usage, from dead child processes into
+their parent.  This is useful for examining a system where a parent process
+repeatedly forks off short-lived children to do work.
+Specify sorting order.  Sorting syntax is
+Choose a multi-letter key from the
+section.  The "+" is optional since default direction is increasing numerical
+or lexicographic order.  Identical to
+For example:
+Show signal masks using abbreviated signal names and expands the collumn.
+If the column width cannot show all signals, the column will end with a plus "+".
+Columns with only a hyphen have no signals.
+Wide output.  Use this option twice for unlimited width.
+Wide output.  Use this option twice for unlimited width.
+Set screen width.
+
+THREAD DISPLAY
+Show threads as if they were processes.
+Show threads, possibly with LWP and NLWP columns.
+Show threads after processes.
+Show threads after processes.
+Show threads, possibly with SPID column.
+
+OTHER INFORMATION
+Print a help message.  The section argument can be one of
+The argument can be shortened to one of the underlined letters as in:
+s|l|o|t|m|a.
+Print debugging info.
+List all format specifiers.
+Print the procps-ng version.
+Print the procps-ng version.
+Print the procps-ng version.
+
+NOTES
+This
+works by reading the virtual files in /proc.  This
+does not need to be setuid kmem or have any privileges to run.  Do not give
+this
+any special permissions.
+CPU usage is currently expressed as the percentage of time spent running
+during the entire lifetime of a process.  This is not ideal, andit does not
+conform to the standards that
+otherwise conforms to.  CPU usage is unlikely to add up to exactly 100%.
+The SIZE and RSS fields don't count some parts of a process including the
+page tables, kernel stack, struct thread_info, and struct task_struct.  This
+is usually at least 20KiB of memory that is always resident.  SIZE is the
+virtual size of the process (code+data+stack).
+Processes marked <defunct> are dead processes (so-called "zombies") that
+remain because their parent has not destroyed them properly.  These processes
+will be destroyed by
+if the parent process exits.
+If the length of the username is greater than the width of the display
+column, the username will be truncated.  See the -o and -O
+formatting options to customize length.
+Commands options such as
+are not recommended as it is a confusion of two different standards.
+According to the POSIX and UNIX standards, the above command asks to
+display all processes with a TTY (generally the commands users are
+running) plus all processes owned by a user named x.  If that user
+doesn't exist, then
+will assume you really meant
+
+PROCESS FLAGS
+The sum of these values is displayed in the "F" column,
+which is provided by the
+output specifier:
+1
+forked but didn't exec
+4
+used super-user privileges
+
+PROCESS STATE CODES
+Here are the different values that the
+output specifiers (header "STAT" or "S") will display to describe the state
+of a process:
+D
+uninterruptible sleep (usually IO)
+I
+Idle kernel thread
+R
+running or runnable (on run queue)
+S
+interruptible sleep (waiting for an event to complete)
+T
+stopped by job control signal
+t
+stopped by debugger during the tracing
+W
+paging (not valid since the 2.6.xx kernel)
+X
+dead (should never be seen)
+Z
+defunct ("zombie") pro

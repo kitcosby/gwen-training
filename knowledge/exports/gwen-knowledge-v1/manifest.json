@@ -1,0 +1,20 @@
+{
+ "dataset": "gwen-knowledge-v1",
+ "built": "2026-12-23",
+ "facts": 172,
+ "splits": {
+  "train": 472,
+  "eval": 44
+ },
+ "examples_total": 516,
+ "by_format": {
+  "direct_qa": 172,
+  "scenario_qa": 172,
+  "define_term": 172
+ },
+ "by_domain_examples": {
+  "networking": 282,
+  "sysadmin": 234
+ },
+ "note": "Knowledge Q&A examples generated from manual.knowledge_facts; NOT loaded into the examples DB (pending review)."
+}

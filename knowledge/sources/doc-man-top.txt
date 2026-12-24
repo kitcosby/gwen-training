@@ -1,0 +1,311 @@
+Source: Linux man page (local system, /usr/share/man/man1/top.1.gz) — top — display Linux processes
+Reference: local man page top.1.gz
+License: Linux man-pages / package documentation (local system copy)
+Excerpt extracted 2026-12-23 for the Gwen/Dee Lampy training dataset.
+
+Setup ////////////////////////////////////////////////////////////////
+                      Commonly used strings (for consistency) ----------
+                           - our em-dashes
+                           - our program name (makes great grammar)
+                           - other misc strs for consistent usage
+                      Reference to the various widths/sizes ------------
+                           - the max screen width limit
+                           - the header width w/ all fields
+                           - pid monitoring limit
+                      Xref's that depend on/mention other stuff --------
+memory statistics and data for other users requires root privileges
+
+NAME
+top - display Linux processes
+
+SYNOPSIS
+(WE [options]
+
+DESCRIPTION
+The (WE program provides a dynamic real-time view of a running system.
+It can display system summary information as well as a list of
+(TT currently being managed by the Linux kernel.
+The types of system summary information shown and the types, order and
+size of information displayed for processes are all user configurable
+and that configuration can be made persistent across restarts.
+
+The program provides a limited interactive interface for process
+manipulation as well as a much more extensive interface for personal
+configuration (Em encompassing every aspect of its operation.
+And while (WE is referred to throughout this document, you are free
+to name the program anything you wish.
+That new name, possibly an alias, will then be reflected on (We's
+display and used when reading and writing a (CF.
+
+OVERVIEW
+
+Documentation
+The remaining Table of Contents
+
+    OVERVIEW
+       Operation
+       Linux Memory Types
+    1. COMMAND-LINE Options
+    2. SUMMARY Display
+       a. UPTIME and LOAD Averages
+       b. TASK and CPU States
+       c. MEMORY Usage
+    3. FIELDS / Columns Display
+       a. DESCRIPTIONS of Fields
+       b. MANAGING Fields
+    4. INTERACTIVE Commands
+       a. GLOBAL Commands
+       b. SUMMARY AREA Commands
+       c. TASK AREA Commands
+          1. Appearance
+          2. Content
+          3. Size
+          4. Sorting
+       d. COLOR Mapping
+    5. ALTERNATE-DISPLAY Provisions
+       a. WINDOWS Overview
+       b. COMMANDS for Windows
+       c. SCROLLING a Window
+       d. SEARCHING in a Window
+       e. FILTERING in a Window
+    6. FILES
+       a. PERSONAL Configuration File
+       b. ADDING INSPECT Entries
+       c. SYSTEM Configuration File
+       d. SYSTEM Restrictions File
+    7. ENVIRONMENT VARIABLE(S)
+    8. STUPID TRICKS Sampler
+       a. Kernel Magic
+       b. Bouncing Windows
+       c. The Big Bird Window
+       d. The Ol' Switcheroo
+    9. BUGS, 10. SEE Also
+
+Operation
+When operating (We, the two most important keys are the help (h or ?)
+key and quit (`q') key.
+Alternatively, you could simply use the traditional interrupt key (^C)
+when you're done.
+
+When started for the first time, you'll be presented with these traditional
+elements on the main (We screen: 1) Summary Area; 2) Fields/Columns Header;
+3) Task Area.
+Each of these will be explored in the sections that follow.
+There is also an Input/Message line between the Summary Area and Columns
+Header which needs no further explanation.
+
+The main (We screen is generally quite adaptive to changes in
+terminal dimensions under X-Windows.
+Other (We screens may be less so, especially those with static text.
+It ultimately depends, however, on your particular window manager and
+terminal emulator.
+There may be occasions when their view of terminal size and current contents
+differs from (We's view, which is always based on operating system calls.
+
+Following any re-size operation, if a (We screen is corrupted, appears
+incomplete or disordered, simply typing something innocuous like a
+punctuation character or cursor motion key will usually restore it.
+In extreme cases, the following sequence almost certainly will:
+       key/cmd  objective 
+       ^Z       suspend (We
+       fg       resume (We
+       <Left>   force a screen redraw (if necessary)
+
+But if the display is still corrupted, there is one more step you could try.
+Insert this command after (We has been suspended but before resuming it.
+       key/cmd  objective 
+       reset    restore your terminal settings
+
+(NT the width of (We's display will be limited to (WX positions.
+Displaying all fields requires (WF characters.
+Remaining screen width is usually allocated to any variable width columns
+currently visible.
+The variable width columns, such as COMMAND, are noted in topic
+3a. DESCRIPTIONS of Fields.
+Actual output width may also be influenced by the -w switch, which is
+discussed in topic 1. COMMAND-LINE Options.
+
+Lastly, some of (We's screens or functions require the use of cursor
+motion keys like the standard (KAs plus the Home, End, PgUp and PgDn keys.
+If your terminal or emulator does not provide those keys, the following
+combinations are accepted as alternatives:
+       key      equivalent-keys 
+       Left     alt + h 
+       Down     alt + j 
+       Up       alt + k 
+       Right    alt + l 
+       Home     alt + ctrl + h 
+       PgDn     alt + ctrl + j 
+       PgUp     alt + ctrl + k 
+       End      alt + ctrl + l 
+
+The Up and Down (KAs have special significance when prompted
+for line input terminated with the <Enter> key.
+Those keys, or their aliases, can be used to retrieve previous input lines
+which can then be edited and re-input.
+And there are four additional keys available with line oriented input.
+       key      special-significance 
+       Up       recall older strings for re-editing
+       Down     recall newer strings or erase entire line
+       Insert   toggle between insert and overtype modes
+       Delete   character removed at cursor, moving others left
+       Home     jump to beginning of input line
+       End      jump to end of input line
+
+Linux Memory Types
+For our purposes there are three types of memory, and one is optional.
+First is (MP, a limited resource where code and data must
+reside when executed or referenced.
+Next is the optional (MS, where modified (dirty) memory can be saved
+and later retrieved if too many demands are made on (MP.
+Lastly we have (MV, a nearly unlimited resource serving the
+following goals:
+
+   1. abstraction, free from physical memory addresses/limits
+   2. isolation, every process in a separate address space
+   3. sharing, a single mapping can serve multiple needs
+   4. flexibility, assign a virtual address to a file
+
+Regardless of which of these forms memory may take, all are managed as
+pages (typically 4096 bytes) but expressed by default in (We as
+KiB (kibibyte).
+The memory discussed under topic `2c. MEMORY Usage' deals with (MP
+and the (MS for the system as a whole.
+The memory reviewed in topic `3. FIELDS / Columns Display'
+embraces all three memory types, but for individual processes.
+
+For each such process, every memory page is restricted to a single
+quadrant from the table below.
+Both (MP and (MV can include any of the four, while the (MS only
+includes #1 through #3.
+The memory in quadrant #4, when modified, acts as its own dedicated (MS.
+
+                              Private | Shared
+                          1           |          2
+     Anonymous  . stack               |
+                . malloc()            |
+                . brk()/sbrk()        | . POSIX shm*
+                . mmap(PRIVATE, ANON) | . mmap(SHARED, ANON)
+               -----------------------+----------------------
+                . mmap(PRIVATE, fd)   | . mmap(SHARED, fd)
+   File-backed  . pgms/shared libs    |
+                          3           |          4
+
+The following may help in interpreting process level memory values displayed
+as scalable columns and discussed under topic `3a. DESCRIPTIONS of Fields'.
+
+   %MEM - simply RES divided by total (MP
+   CODE - the `pgms' portion of quadrant 3
+   DATA - the entire quadrant 1 portion of VIRT plus all
+          explicit mmap file-backed pages of quadrant 3
+   RES  - anything occupying (MP which, beginning with
+          Linux-4.5, is the sum of the following three fields:
+          RSan - quadrant 1 pages, which include any
+                 former quadrant 3 pages if modified
+          RSfd - quadrant 3 and quadrant 4 pages
+          RSsh - quadrant 2 pages
+   RSlk - subset of RES which cannot be swapped out (any quadrant)
+   SHR  - subset of RES (excludes 1, includes all 2 & 4, some 3)
+   SWAP - potentially any quadrant except 4
+   USED - simply the sum of RES and SWAP
+   VIRT - everything in-use and/or reserved (all quadrants)
+
+(NT Even though program images and shared libraries are considered
+private to a process, they will be accounted for as shared
+(SHR) by the kernel.
+
+1. COMMAND-LINE Options
+Mandatory arguments to long options are mandatory for short
+options too.
+
+Although not required, the equals sign can be used with either option
+form and whitespace before and/or after the `=' is permitted.
+
+-b, --batch
+Starts (We in Batch mode, which could be useful for sending output
+from (We to other programs or to a file.
+In this mode, (We will not accept input and runs until the iterations
+limit you've set with the `-n' (CO or until killed.
+
+-c, --cmdline-toggle
+Starts (We with the last remembered `c' state reversed.
+Thus, if (We was displaying command lines, now that field will show program
+names, and vice versa.
+(XC `c' (CI for additional information.
+
+-d, --delay = SECS [.TENTHS]
+Specifies the delay between screen updates, and overrides the corresponding
+value in one's personal (CF or the startup default.
+Later this can be changed with the `d' or `s' (CIs.
+
+Fractional seconds are honored, but a negative number is not allowed.
+In all cases, however, such changes are prohibited if (We is running
+in Secure mode, except for root (unless the `s' (CO was used).
+For additional information on Secure mode (Xt 6d. SYSTEM Restrictions File.
+
+-E, --scale-summary-mem = k | m | g | t | p | e
+Instructs (We to force (SA memory to be scaled as:
+   k - kibibytes
+   m - mebibytes
+   g - gibibytes
+   t - tebibytes
+   p - pebibytes
+   e - exbibytes
+
+Later this can be changed with the `E' (CT.
+
+-e, --scale-task-mem = k | m | g | t | p
+Instructs (We to force (TA memory to be scaled as:
+   k - kibibytes
+   m - mebibytes
+   g - gibibytes
+   t - tebibytes
+   p - pebibytes
+
+Later this can be changed with the `e' (CT.
+
+-H, --threads-show
+Instructs (We to display individual threads.
+Without this (CO a summation of all threads in each process is shown.
+Later this can be changed with the `H' (CI.
+
+-h, --help
+Display usage help text, then quit.
+
+-i, --idle-toggle
+Starts (We with the last remembered `i' state reversed.
+When this toggle is F, tasks that have not used any (PU since the
+last update will not be displayed.
+For additional information regarding this toggle
+(Xt 4c. TASK AREA Commands, SIZE.
+
+-n, --iterations = NUMBER
+Specifies the maximum number of iterations, or frames, (We should
+produce before ending.
+
+-O, --list-fields
+This option acts as a form of help for the -o option shown below.
+It will cause (We to print each of the available field names on a
+separate line, then quit.
+Such names are subject to NLS (National Language Support) translation.
+
+-o, --sort-override = FIELDNAME
+Specifies the name of the field on which tasks will be sorted, independent
+of what is reflected in the configuration file.
+You can prepend a `+' or `-' to the field name to also override the sort
+direction.
+A leading `+' will force sorting high to low, whereas a `-' will ensure
+a low to high ordering.
+
+This option exists primarily to support automated/scripted batch mode
+operation.
+
+-p, --pid = PIDLIST \
+(as: 1,2,3, ... or -p1 -p2 -p3 ...)
+Monitor only processes with specified process IDs.
+However, when combined with Threads mode (`H'), all processes in the
+thread group ((Xa TGID) of each monitored PID will also be shown.
+
+This option can be given up to 20 times, or you can provide a comma delimited
+list with up to 20 pids.
+Co-mingling both approaches is pe
