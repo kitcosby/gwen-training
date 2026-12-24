@@ -1,0 +1,16 @@
+{
+ "dataset": "gwen-sft-v1",
+ "dataset_id": 1,
+ "splits": {
+  "train": 341,
+  "eval": 41
+ },
+ "by_category": {
+  "evidence_report": 51,
+  "python_program": 104,
+  "refuse_to_fabricate": 11,
+  "sql_query": 70,
+  "sympy_program": 87,
+  "wolfram_program": 59
+ }
+}

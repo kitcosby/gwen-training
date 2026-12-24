@@ -1,0 +1,15 @@
+{
+ "dataset": "gwen-sft-v2",
+ "dataset_id": 3,
+ "splits": {
+  "train": 171,
+  "eval": 24
+ },
+ "by_category": {
+  "loop_s1_program": 6,
+  "loop_s2_program": 133,
+  "loop_s3_program": 37,
+  "loop_s4_verdict": 11,
+  "loop_s5_verdict": 8
+ }
+}
