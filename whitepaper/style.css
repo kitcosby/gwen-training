@@ -1,0 +1,53 @@
+@page {
+  size: Letter;
+  margin: 2.4cm 2.2cm 2.6cm 2.2cm;
+  @bottom-center { content: counter(page); font-family: "DejaVu Sans", sans-serif; font-size: 9pt; color: #666; }
+}
+body {
+  font-family: "DejaVu Serif", Georgia, serif;
+  font-size: 10.5pt;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+h1 {
+  font-family: "DejaVu Sans", Helvetica, sans-serif;
+  font-size: 19pt;
+  line-height: 1.25;
+  margin-bottom: 0.4em;
+}
+h2 {
+  font-family: "DejaVu Sans", Helvetica, sans-serif;
+  font-size: 13.5pt;
+  margin-top: 1.5em;
+  border-bottom: 0.6pt solid #bbb;
+  padding-bottom: 0.15em;
+}
+h3 {
+  font-family: "DejaVu Sans", Helvetica, sans-serif;
+  font-size: 11.5pt;
+  margin-top: 1.2em;
+}
+p { text-align: justify; margin: 0.55em 0; }
+table {
+  border-collapse: collapse;
+  margin: 1em auto;
+  font-size: 9.3pt;
+  font-family: "DejaVu Sans", sans-serif;
+}
+th, td {
+  border: 0.5pt solid #999;
+  padding: 3pt 6pt;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #eee; }
+code {
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 9.3pt;
+  background: #f4f4f4;
+  padding: 0 2pt;
+}
+hr { border: none; border-top: 0.8pt solid #999; margin: 1.4em 0; }
+a { color: #0645ad; text-decoration: none; }
+em { font-style: italic; }
+strong { font-weight: bold; }
