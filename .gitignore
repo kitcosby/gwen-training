@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Runtime state and locks (derived from the append-only logs at startup;
+# never source of truth, never committed)
+*.lock
+verify_state.json
+manual_state.json
+study_state.json
+skills_matrix.json
+queue_keeper_state.json
+
+# Raw session exhaust — stays local; aggregates live in the metrics dossier
+*_log.md
+verification_ledger.md
+queue_keeper.log
+*.stderr
+
+# Working scratch
+.ask-*.prompt.md
+.loop-job-*.txt
+.manual-job-*.txt
+*.bak-*
+
+# Raw source downloads (rebuild excerpts with knowledge/build_sources*.py)
+knowledge/sources/raw/
+
+# Third-party model artifacts
+*.gguf
+*.safetensors
+qwen3_tokenizer.json
