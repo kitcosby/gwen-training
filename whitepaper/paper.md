@@ -2,7 +2,7 @@
 
 **Christopher (Kit) Cosby**
 ORCID: [0009-0003-5392-2359](https://orcid.org/0009-0003-5392-2359)
-Affiliation: [affiliation — author to confirm]
+Affiliation: Independent Researcher; Alumnus, Washington State University
 
 *Draft — December 24, 2026. Prepared for posting on academia.edu.*
 
