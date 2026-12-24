@@ -1,0 +1,620 @@
+{
+ "verify_entries": 373,
+ "verify_graded": 215,
+ "verify_outcomes": {
+  "PROGRAM_MISMATCH": 189,
+  "INCOMPLETE": 158,
+  "VERDICT_MISMATCH": 8,
+  "VERIFIED": 18
+ },
+ "rotations": [
+  {
+   "rotation": "PRE-1 (pre-v2 baseline)",
+   "graded": 10,
+   "verified": 0,
+   "start": "2026-11-03",
+   "end": "2026-11-04"
+  },
+  {
+   "rotation": "PRE-2 (pre-v2 baseline)",
+   "graded": 9,
+   "verified": 2,
+   "start": "2026-11-04",
+   "end": "2026-11-05"
+  },
+  {
+   "rotation": "PRE-3 (pre-v2 baseline)",
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-11-05",
+   "end": "2026-11-06"
+  },
+  {
+   "rotation": 1,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-06",
+   "end": "2026-11-08"
+  },
+  {
+   "rotation": 2,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-11-08",
+   "end": "2026-11-11"
+  },
+  {
+   "rotation": 3,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-11",
+   "end": "2026-11-12"
+  },
+  {
+   "rotation": 4,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-13",
+   "end": "2026-11-13"
+  },
+  {
+   "rotation": 5,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-14",
+   "end": "2026-11-14"
+  },
+  {
+   "rotation": 6,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-11-15",
+   "end": "2026-11-15"
+  },
+  {
+   "rotation": 7,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-15",
+   "end": "2026-11-17"
+  },
+  {
+   "rotation": 8,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-17",
+   "end": "2026-11-18"
+  },
+  {
+   "rotation": 9,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-18",
+   "end": "2026-11-20"
+  },
+  {
+   "rotation": 10,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-20",
+   "end": "2026-11-22"
+  },
+  {
+   "rotation": 11,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-22",
+   "end": "2026-11-24"
+  },
+  {
+   "rotation": 12,
+   "graded": 9,
+   "verified": 2,
+   "start": "2026-11-24",
+   "end": "2026-11-25"
+  },
+  {
+   "rotation": 13,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-11-25",
+   "end": "2026-11-26"
+  },
+  {
+   "rotation": 14,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-11-26",
+   "end": "2026-11-27"
+  },
+  {
+   "rotation": 15,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-11-27",
+   "end": "2026-11-29"
+  },
+  {
+   "rotation": 16,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-11-29",
+   "end": "2026-12-05"
+  },
+  {
+   "rotation": 17,
+   "graded": 9,
+   "verified": 1,
+   "start": "2026-12-05",
+   "end": "2026-12-10"
+  },
+  {
+   "rotation": 18,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-12-10",
+   "end": "2026-12-12"
+  },
+  {
+   "rotation": 19,
+   "graded": 9,
+   "verified": 0,
+   "start": "2026-12-13",
+   "end": "2026-12-15"
+  },
+  {
+   "rotation": 20,
+   "graded": 9,
+   "verified": 2,
+   "start": "2026-12-16",
+   "end": "2026-12-20"
+  },
+  {
+   "rotation": "21 (in progress)",
+   "graded": 7,
+   "verified": 1,
+   "start": "2026-12-21",
+   "end": "2026-12-23"
+  }
+ ],
+ "per_task_verified_all_ledger": {
+  "v01": 1,
+  "v02": 1,
+  "v03": 0,
+  "v04": 1,
+  "v05": 5,
+  "v06": 7,
+  "v07": 2,
+  "v08": 0,
+  "v09": 1
+ },
+ "per_task_verified_numbered": {
+  "v01": 1,
+  "v02": 1,
+  "v03": 0,
+  "v04": 0,
+  "v05": 4,
+  "v06": 7,
+  "v07": 2,
+  "v08": 0,
+  "v09": 1
+ },
+ "per_student_verified_all_ledger": {
+  "gwen": 15,
+  "dee": 3
+ },
+ "per_student_verified_numbered": {
+  "gwen": 13,
+  "dee": 3
+ },
+ "manual": [
+  {
+   "era": "pre-retool (<2026-12-18)",
+   "student": "Gwen",
+   "total": 82,
+   "clean": 20,
+   "failed": 62,
+   "incomplete": 0,
+   "assisted": 0,
+   "clean_rate_pct": 24.4
+  },
+  {
+   "era": "pre-retool (<2026-12-18)",
+   "student": "Dee",
+   "total": 18,
+   "clean": 0,
+   "failed": 17,
+   "incomplete": 0,
+   "assisted": 1,
+   "clean_rate_pct": 0.0
+  },
+  {
+   "era": "pre-retool (<2026-12-18)",
+   "student": "ALL",
+   "total": 100,
+   "clean": 20,
+   "failed": 79,
+   "incomplete": 0,
+   "assisted": 1,
+   "clean_rate_pct": 20.0
+  },
+  {
+   "era": "retool (2026-12-18..20)",
+   "student": "Gwen",
+   "total": 17,
+   "clean": 2,
+   "failed": 14,
+   "incomplete": 1,
+   "assisted": 0,
+   "clean_rate_pct": 11.8
+  },
+  {
+   "era": "retool (2026-12-18..20)",
+   "student": "Dee",
+   "total": 18,
+   "clean": 0,
+   "failed": 15,
+   "incomplete": 3,
+   "assisted": 0,
+   "clean_rate_pct": 0.0
+  },
+  {
+   "era": "retool (2026-12-18..20)",
+   "student": "ALL",
+   "total": 35,
+   "clean": 2,
+   "failed": 29,
+   "incomplete": 4,
+   "assisted": 0,
+   "clean_rate_pct": 5.7
+  },
+  {
+   "era": "ladder (>=2026-12-21)",
+   "student": "Gwen",
+   "total": 14,
+   "clean": 2,
+   "failed": 12,
+   "incomplete": 0,
+   "assisted": 0,
+   "clean_rate_pct": 14.3
+  },
+  {
+   "era": "ladder (>=2026-12-21)",
+   "student": "Dee",
+   "total": 14,
+   "clean": 0,
+   "failed": 14,
+   "incomplete": 0,
+   "assisted": 0,
+   "clean_rate_pct": 0.0
+  },
+  {
+   "era": "ladder (>=2026-12-21)",
+   "student": "ALL",
+   "total": 28,
+   "clean": 2,
+   "failed": 26,
+   "incomplete": 0,
+   "assisted": 0,
+   "clean_rate_pct": 7.1
+  },
+  {
+   "era": "ALL",
+   "student": "Gwen",
+   "total": 113,
+   "clean": 24,
+   "failed": 88,
+   "incomplete": 1,
+   "assisted": 0,
+   "clean_rate_pct": 21.2
+  },
+  {
+   "era": "ALL",
+   "student": "Dee",
+   "total": 50,
+   "clean": 0,
+   "failed": 46,
+   "incomplete": 3,
+   "assisted": 1,
+   "clean_rate_pct": 0.0
+  },
+  {
+   "era": "ALL",
+   "student": "ALL",
+   "total": 163,
+   "clean": 24,
+   "failed": 134,
+   "incomplete": 4,
+   "assisted": 1,
+   "clean_rate_pct": 14.7
+  }
+ ],
+ "retired": {
+  "gwen": [
+   "check-lab-bible-counts",
+   "check-lab-rtheory-counts",
+   "check-pipeline-runner",
+   "check-postgres-activity",
+   "check-recent-failures",
+   "check-disk-usage-logs"
+  ],
+  "dee": []
+ },
+ "study_total": 106,
+ "study_by_kind": [
+  {
+   "kind": "work",
+   "outcome": "CLEAN",
+   "count": 21
+  },
+  {
+   "kind": "work",
+   "outcome": "FAILED",
+   "count": 83
+  },
+  {
+   "kind": "social",
+   "outcome": "SOCIAL",
+   "count": 1
+  },
+  {
+   "kind": "self-directed",
+   "outcome": "SELF",
+   "count": 1
+  },
+  {
+   "kind": "ALL",
+   "outcome": "CLEAN",
+   "count": 21
+  },
+  {
+   "kind": "ALL",
+   "outcome": "FAILED",
+   "count": 83
+  },
+  {
+   "kind": "ALL",
+   "outcome": "SELF",
+   "count": 1
+  },
+  {
+   "kind": "ALL",
+   "outcome": "SOCIAL",
+   "count": 1
+  }
+ ],
+ "study_work_problem_kinds": {
+  "redo": 52,
+  "drill": 52
+ },
+ "skills_matrix": {
+  "sessions": 864,
+  "total_loops": 2840,
+  "skills": {
+   "S1": {
+    "level": 2,
+    "loops": 1584,
+    "plateau": false
+   },
+   "S2": {
+    "level": 3,
+    "loops": 484,
+    "plateau": true
+   },
+   "S3": {
+    "level": 1,
+    "loops": 360,
+    "plateau": false
+   },
+   "S4": {
+    "level": 3,
+    "loops": 207,
+    "plateau": true
+   },
+   "S5": {
+    "level": 3,
+    "loops": 205,
+    "plateau": true
+   }
+  },
+  "s6_unlocked": false
+ },
+ "loop_log_records": 2840,
+ "loop_log_outcomes": {
+  "CLEAN": 1068,
+  "FAIL": 1772
+ },
+ "loop_incomplete_session_lines": 485,
+ "plateaus": [
+  {
+   "date": "2026-11-14 06:36",
+   "skill": "S2",
+   "level": "L3"
+  },
+  {
+   "date": "2026-11-15 10:30",
+   "skill": "S4",
+   "level": "L3"
+  },
+  {
+   "date": "2026-11-16 13:01",
+   "skill": "S5",
+   "level": "L3"
+  }
+ ],
+ "loop_census": {
+  "rows": 1068,
+  "unique_hashes": 1060,
+  "by_category": {
+   "loop_s2_program": 133,
+   "loop_s1_program": 763,
+   "loop_s3_program": 151,
+   "loop_s4_verdict": 13,
+   "loop_s5_verdict": 8
+  }
+ },
+ "study_census": {
+  "rows": 21,
+  "unique_hashes": 21,
+  "by_category": {
+   "study_exchange": 21
+  }
+ },
+ "sft_v1_manifest": {
+  "dataset": "gwen-sft-v1",
+  "dataset_id": 1,
+  "splits": {
+   "train": 341,
+   "eval": 41
+  },
+  "by_category": {
+   "evidence_report": 51,
+   "python_program": 104,
+   "refuse_to_fabricate": 11,
+   "sql_query": 70,
+   "sympy_program": 87,
+   "wolfram_program": 59
+  }
+ },
+ "sft_v2_manifest": {
+  "dataset": "gwen-sft-v2",
+  "dataset_id": 3,
+  "splits": {
+   "train": 171,
+   "eval": 24
+  },
+  "by_category": {
+   "loop_s1_program": 6,
+   "loop_s2_program": 133,
+   "loop_s3_program": 37,
+   "loop_s4_verdict": 11,
+   "loop_s5_verdict": 8
+  }
+ },
+ "knowledge_v1_manifest": {
+  "dataset": "gwen-knowledge-v1",
+  "built": "2026-12-23",
+  "facts": 172,
+  "splits": {
+   "train": 472,
+   "eval": 44
+  },
+  "examples_total": 516,
+  "by_format": {
+   "direct_qa": 172,
+   "scenario_qa": 172,
+   "define_term": 172
+  },
+  "by_domain_examples": {
+   "networking": 282,
+   "sysadmin": 234
+  },
+  "note": "Knowledge Q&A examples generated from manual.knowledge_facts; NOT loaded into the examples DB (pending review)."
+ },
+ "knowledge_v2_manifest": {
+  "dataset": "gwen-knowledge-v2",
+  "built": "2026-12-24",
+  "facts": 220,
+  "facts_by_domain": {
+   "networking": 94,
+   "sysadmin": 78,
+   "sql": 48
+  },
+  "splits": {
+   "train": 589,
+   "eval": 71
+  },
+  "examples_total": 660,
+  "by_format": {
+   "direct_qa": 220,
+   "scenario_qa": 220,
+   "define_term": 220
+  },
+  "by_domain_examples": {
+   "networking": 282,
+   "sysadmin": 234,
+   "sql": 144
+  },
+  "note": "Knowledge Q&A examples generated from manual.knowledge_facts (v1 networking/sysadmin + v2 SQL domain); NOT loaded into the examples DB (pending review)."
+ },
+ "facts_by_domain": {
+  "networking": 94,
+  "sysadmin": 78,
+  "sql": 48
+ },
+ "db": {
+  "manual_counts": "35|115|136|48|220",
+  "sft_v1_db": [
+   "1|evidence_report|eval|5",
+   "1|evidence_report|train|46",
+   "1|python_program|eval|10",
+   "1|python_program|train|94",
+   "1|refuse_to_fabricate|eval|2",
+   "1|refuse_to_fabricate|train|9",
+   "1|sql_query|eval|7",
+   "1|sql_query|train|63",
+   "1|sympy_program|eval|9",
+   "1|sympy_program|train|78",
+   "1|wolfram_program|eval|8",
+   "1|wolfram_program|train|51"
+  ],
+  "sft_v2_db_total": "1060",
+  "memories_by_actor": [
+   "kit|1|1",
+   "Muse|10|1",
+   "gpt|4|1",
+   "gemini|1|1",
+   "grok|8|1",
+   "deepseek|14|1",
+   "gwen|8|1",
+   "system|0|0",
+   "dee|1|1",
+   "quinn|1|1",
+   "dex|1|1"
+  ],
+  "ollama": [
+   {
+    "name": "dex:latest",
+    "size_bytes": 1117327347,
+    "family": "qwen2",
+    "params": "1.8B",
+    "quant": "Q4_K_M"
+   },
+   {
+    "name": "bge-m3:latest",
+    "size_bytes": 1157672605,
+    "family": "bert",
+    "params": "566.70M",
+    "quant": "F16"
+   },
+   {
+    "name": "qwen3:0.6b",
+    "size_bytes": 522653767,
+    "family": "qwen3",
+    "params": "751.63M",
+    "quant": "Q4_K_M"
+   },
+   {
+    "name": "deepseek-r1:1.5b",
+    "size_bytes": 1117322768,
+    "family": "qwen2",
+    "params": "1.8B",
+    "quant": "Q4_K_M"
+   },
+   {
+    "name": "nomic-embed-text:latest",
+    "size_bytes": 274302450,
+    "family": "nomic-bert",
+    "params": "137M",
+    "quant": "F16"
+   },
+   {
+    "name": "gwen:latest",
+    "size_bytes": 522655295,
+    "family": "qwen3",
+    "params": "751.63M",
+    "quant": "Q4_K_M"
+   }
+  ]
+ }
+}

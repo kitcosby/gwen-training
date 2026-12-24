@@ -200,4 +200,6 @@ one — the tree was swept for credential patterns before publication.
 The dated records under `training/` (PEDAGOGY_V2.md,
 RETOOL_2026-12-18.md, VARIATION_LADDER_2026-12-21.md,
 DRIVER_HARDENING_2026-12-23.md) are the design history; `CLASS.md` is
-the current class description.
+the current class description. The program's measured results are in
+`training/metrics/METRICS.md` — the evidence base for the planned
+white paper.

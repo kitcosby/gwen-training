@@ -1,0 +1,13 @@
+era,student,total,clean,failed,incomplete,assisted,clean_rate_pct
+pre-retool (<2026-12-18),Gwen,82,20,62,0,0,24.4
+pre-retool (<2026-12-18),Dee,18,0,17,0,1,0.0
+pre-retool (<2026-12-18),ALL,100,20,79,0,1,20.0
+retool (2026-12-18..20),Gwen,17,2,14,1,0,11.8
+retool (2026-12-18..20),Dee,18,0,15,3,0,0.0
+retool (2026-12-18..20),ALL,35,2,29,4,0,5.7
+ladder (>=2026-12-21),Gwen,14,2,12,0,0,14.3
+ladder (>=2026-12-21),Dee,14,0,14,0,0,0.0
+ladder (>=2026-12-21),ALL,28,2,26,0,0,7.1
+ALL,Gwen,113,24,88,1,0,21.2
+ALL,Dee,50,0,46,3,1,0.0
+ALL,ALL,163,24,134,4,1,14.7

@@ -1,0 +1,9 @@
+kind,outcome,count
+work,CLEAN,21
+work,FAILED,83
+social,SOCIAL,1
+self-directed,SELF,1
+ALL,CLEAN,21
+ALL,FAILED,83
+ALL,SELF,1
+ALL,SOCIAL,1
