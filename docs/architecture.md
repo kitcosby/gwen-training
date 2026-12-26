@@ -2,8 +2,10 @@ Living document — update these diagrams when adding features.
 
 # gwen-training — Architecture
 
-Training materials and system for the **class of two** — **Gwen**
-(`gwen:latest`) and **Dee** (`deepseek-r1:1.5b`), Kit's Lampy
+Training materials and system for the **class of four** — **Gwen**
+(`gwen:latest`), **Dee** (`deepseek-r1:1.5b`), **Quinn** (`qwen3:0.6b`,
+Gwen's untuned parent base) and **Dex** (`dex:latest`, DeepSeek R1
+distill 1.5B Q4_K_M) — Kit's Lampy
 administrator trainees (Lampy home-server stack: PostgreSQL/TimescaleDB,
 Apache HTTPD, Apache James mail server, supporting services). The repo
 is curriculum, lesson files, and prompts. The training system's store
@@ -11,15 +13,33 @@ of record is not in this repo: it is the PostgreSQL database
 **`gwen_training`** on Lampy, which holds the `manual` schema
 (tasks/steps), `manual.reports`, and `calc_jobs` (see §3).
 
-## Current status (2026-12-18)
+## Current status (2026-12-24)
 
-Training is **LIVE**. The class of two — Gwen and Dee, collaborative,
-same manual — is running under the retooled manual (**31 tasks /
-104 steps**, retool adopted and built 2026-12-18): manual sessions,
-the study group (2 h cron cadence), and the verification rotation are
-all in force. `gwen:latest` is present in the checked live Ollama
-model list (SAD §4.7, CHECKED 2026-12-18). The 2026-09-28 paused
-status (Ollama flaky, Lesson 3 paused at turn 14) is superseded.
+Training is **LIVE**. The class of four — Gwen, Dee, Quinn and Dex,
+collaborative, same manual — is running under the manual as extended
+by the 2026-12-24 SQL curriculum (**35 tasks / 115 steps**; the
+2026-12-18 retool's 31 tasks / 104 steps are superseded as the current
+totals): manual sessions, the study group (2 h cron cadence), and the
+verification rotation are all in force. Quinn and Dex were enrolled
+2026-12-24 (Kit's order; OBSERVED in `training/CLASS.md` at HEAD).
+Two datasets built 2026-12-23/24 are now part of the system: the
+**knowledge dataset** (220 sourced facts from 48 source documents —
+networking 94, sysadmin 78, SQL 48 — each fact carrying a
+machine-verified verbatim supporting quote) and the **fine-tune
+dataset** `gwen-sft-v1` (382 verified examples; unverified model
+output never becomes training data). A metrics dossier and the white
+paper draft *Training Small Local Language Models as
+System-Administrator Verifiers* were added 2026-12-24. `gwen:latest`
+is present in the checked live Ollama model list (SAD §4.7, CHECKED
+2026-12-18). The 2026-09-28 paused status (Ollama flaky, Lesson 3
+paused at turn 14) is superseded.
+
+**Revision 2026-12-26 (diagram maintenance, ERD → DFD → context):**
+the class-of-two diagrams below were extended to the class of four,
+the manual totals updated, and the knowledge and fine-tune datasets
+added as stores/entities (D3/D4 in §2; KNOWLEDGE_FACT and
+FINETUNE_EXAMPLE in §3), grounded in the 2026-12-24 commits at HEAD
+`8a06501b` (CLASS.md, manual, knowledge and fine-tune commits).
 
 ## 1. Context diagram (level 0)
 
@@ -30,23 +50,31 @@ flowchart
     E3["Approved doc sources"]
     E4["Gwen (gwen:latest)"]
     E5["Dee (deepseek-r1:1.5b)"]
+    E11["Quinn (qwen3:0.6b)"]
+    E12["Dex (dex:latest)"]
     E6["Ollama model host"]
     E7["Calc pipeline: pipeline_client.py, calc_jobs, gwen-pipeline worker"]
     E8[("PostgreSQL gwen_training: manual schema, manual.reports, calc_jobs")]
     E9["Apache James mail (gwen@lampy.taila7a335.ts.net)"]
     E10["Lampy stack"]
-    SYS("Gwen training system — class of two")
+    SYS("Gwen training system — class of four")
     E1 -->|"curriculum, requests, and mail instructions (kit@)"| SYS
     SYS -->|"run results and reports by mail"| E1
     E2 -->|"process explanations; mail instructions (claude@)"| SYS
     E3 -->|"reference material"| SYS
     SYS -->|"manual tasks and study-group problems"| E4
     SYS -->|"manual tasks and study-group problems"| E5
+    SYS -->|"manual tasks and study-group problems"| E11
+    SYS -->|"manual tasks and study-group problems"| E12
     E4 -->|"drafts, step work, and reports"| SYS
     E5 -->|"drafts, step work, and reports"| SYS
+    E11 -->|"drafts, step work, and reports"| SYS
+    E12 -->|"drafts, step work, and reports"| SYS
     E4 <-->|"study-group exchange: one drafts, the other reports"| E5
     E4 -->|"model prompts"| E6
     E5 -->|"model prompts"| E6
+    E11 -->|"model prompts"| E6
+    E12 -->|"model prompts"| E6
     E6 -->|"generated responses"| SYS
     SYS -->|"calc/training jobs (wolfram, python, sage, sql)"| E7
     E7 -->|"stored results, execution-graded verdicts"| SYS
@@ -57,6 +85,8 @@ flowchart
     E9 -->|"instructions only From kit@ / claude@"| SYS
     E4 -->|"supervised admin work (inspect-and-report)"| E10
     E5 -->|"supervised admin work (inspect-and-report)"| E10
+    E11 -->|"supervised admin work (inspect-and-report)"| E10
+    E12 -->|"supervised admin work (inspect-and-report)"| E10
 ```
 
 ## 2. Level-1 data flow diagram
@@ -68,6 +98,8 @@ flowchart
     E3["Approved doc sources"]
     E4["Gwen (gwen:latest)"]
     E5["Dee (deepseek-r1:1.5b)"]
+    E11["Quinn (qwen3:0.6b)"]
+    E12["Dex (dex:latest)"]
     E6["Ollama model host"]
     E7["gwen-pipeline worker"]
     E8["Apache James mail"]
@@ -80,11 +112,16 @@ flowchart
     P6("6.0 Mail-first coordination")
     D1[("D1 Lesson files (this repo)")]
     D2[("D2 PG gwen_training: manual.tasks, manual.steps, manual.reports, calc_jobs")]
+    D3[("D3 Knowledge dataset — 220 sourced facts, 48 source documents (this repo, knowledge/)")]
+    D4[("D4 Fine-tune dataset — gwen-sft-v1, 382 verified examples (this repo, finetune/)")]
     E1 -->|"training plan"| P1
     E2 -->|"process explanations"| P1
     E3 -->|"approved sources"| P1
     P1 -->|"curriculum plus lessons"| D1
     P1 -->|"manual tasks and steps"| D2
+    P1 -->|"sourced facts with verbatim supporting quotes"| D3
+    D3 -->|"reference facts for lessons and study"| P1
+    P1 -->|"verified training examples only"| D4
     D2 -->|"task and step lookup, classmate notes"| P2
     P2 -->|"student prompt"| E6
     E6 -->|"response for Gwen or Dee"| P2
@@ -108,9 +145,13 @@ flowchart
     P6 -->|"session and study assignments"| P2
     P6 -->|"reports by mail"| E8
     E8 -->|"gwen@lampy.taila7a335.ts.net"| E4
+    E11 -->|"draft program or SQL"| P3
+    E12 -->|"draft program or SQL"| P3
+    E11 -->|"report from stored output"| P3
+    E12 -->|"report from stored output"| P3
 ```
 
-Notes on the flows: `pipeline_client.py` (on Muse's VM) stages jobs
+Notes on the flows: Quinn and Dex run the same manual, study and verification flows as Gwen and Dee (drawn explicitly in §1; in §2 their study-group flows are drawn and their manual-session flows are the E4/E5 flows by roster equivalence — OBSERVED, `training/CLASS.md`). The runner's own-copies guard confines every student (gwen, dee, quinn, dex) to their own database copies (OBSERVED, 2026-12-24 pipeline commit). `pipeline_client.py` (on Muse's VM) stages jobs
 into `calc_jobs`; the `gwen-pipeline` supervisor worker claims and
 executes them (kinds wolfram / python / sage / sql), guarded by
 `requested_by` (the runner confines student SQL to the students' own
@@ -130,6 +171,9 @@ record; lesson-run evidence is recorded in `manual.reports`.
 erDiagram
     TRAINEE ||--o{ MANUAL_REPORTS : files
     TRAINEE ||--o{ CALC_JOBS : requests
+    REFERENCE_SOURCE ||--o{ KNOWLEDGE_FACT : supports
+    KNOWLEDGE_FACT }o--o{ LESSON : informs
+    FINETUNE_EXAMPLE }o--o{ LESSON : derived_from
     MANUAL_TASKS ||--o{ MANUAL_STEPS : has
     MANUAL_TASKS ||--o{ MANUAL_REPORTS : receives
     TRAINEE {
@@ -176,6 +220,19 @@ erDiagram
         timestamp finished_at
         timestamp reported_at
     }
+    KNOWLEDGE_FACT {
+        int fact_id PK
+        string domain
+        string statement
+        string supporting_quote
+        string source_document
+    }
+    FINETUNE_EXAMPLE {
+        int example_id PK
+        string prompt
+        string verified_response
+        string verification_source
+    }
     LESSON }o--o{ REFERENCE_SOURCE : cites
     LESSON {
         int lesson_number PK
@@ -194,7 +251,7 @@ Relationships: `manual.steps.task_id` and `manual.reports.task_id`
 are foreign keys to `manual.tasks(task_id)` (steps' primary key is
 `(task_id, step_no)`; reports' is `report_id`). `calc_jobs` has no
 foreign key: `requested_by` / `reported_by` are the student identity
-strings (`gwen` / `dee`) from the class roster, shown as logical
+strings (`gwen` / `dee` / `quinn` / `dex`) from the class roster, shown as logical
 relationships above. The LESSON / REFERENCE_SOURCE entities remain
 document types in this repo, as before.
 
@@ -226,6 +283,8 @@ document types in this repo, as before.
   drafts a program/SQL, it runs in the calc pipeline under the
   drafter's own `requested_by`, the other reports from the real stored
   output; roles swap every graded session.
+- OBSERVED (GitHub main, 2026-12-24 commits at HEAD `8a06501b`): nine commits landed the current repo in bulk — pipeline (drivers, runner, clients, queue keeper, student roster; own-copies guard confining gwen/dee/quinn/dex to their own database copies), manual database (schema, seed, retool and SQL-curriculum migrations; **35 tasks / 115 steps** as of the 2026-12-24 SQL curriculum), knowledge dataset (220 sourced facts, 48 source documents; networking 94, sysadmin 78, SQL 48; each with a machine-verified verbatim supporting quote), fine-tune dataset (`gwen-sft-v1`: 382 verified examples; unverified model output never becomes training data), training documentation (CLASS.md — class of four — pedagogy v2, retool, variation ladder, driver-hardening records), the metrics dossier (2026-12-24) and the white paper draft with its author affiliation (independent researcher; WSU alumnus).
+- OBSERVED (`training/CLASS.md` at HEAD): the roster is `gwen` (`gwen:latest`, Kit's fine-tune of Qwen3-0.6B), `dee` (`deepseek-r1:1.5b`), `quinn` (`qwen3:0.6b`, Gwen's untuned parent base; enrolled 2026-12-24, Kit's order) and `dex` (`dex:latest`, DeepSeek R1 distill 1.5B Q4_K_M); each student's `requested_by`/`reported_by` string is its roster id, and each has its own database copy. James mailboxes for Quinn and Dex are recorded in the main memory (2026-12-24 enrolment), not re-verified from this repo this run.
 - OBSERVED (retool record, 2026-12-18): the manual totals **31 tasks /
   104 steps** after the retool (was 24 / 92); `manual.reports` held
   98 live rows plus 9 archived rows at verification.
